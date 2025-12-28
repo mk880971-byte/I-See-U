@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة من قلبي</title>
+
+<!-- خط عربي جميل -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#1f1c2c,#928dab);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+}
+.card{
+    background:white;
+    width:90%;
+    max-width:450px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+h1{
+    color:#b00020;
+}
+p{
+    font-size:19px;
+    color:#333;
+    line-height:2;
+    white-space: pre-line;
+}
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#b00020;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#7a0015;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>💔 اعتذار من القلب</h1>
+<p id="msg"></p>
+<button onclick="nextMsg()">كمّلي القراءة</button>
+</div>
+
+<script>
+const messages = [
+"قلبي ما عرفش غيرك...<br>أنا عمري ما كنت شاطر في الكلام،<br>بس كنت دايمًا صادق في إحساسي.",
+"يمكن غلطت، ويمكن قصّرت،<br>بس ولا مرة حبيت أوجعك.",
+"إحساسي ناحيتك كان أكبر من إني أتحكم فيه،<br>وده مش مبرر... بس دي الحقيقة.",
+"لو في كلمة آسف توجعني أكتر ما توجعك،<br>فأنا بقولها من قلبي.",
+"لسه بحبك... ومش قادر أنكر ده."
+];
+
+let i = 0;
+
+// عرض أول رسالة أول ما الصفحة تفتح
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("msg").innerHTML = messages[0];
+});
+
+function nextMsg(){
+    i = (i + 1) % messages.length;
+    document.getElementById("msg").innerHTML = messages[i];
+}
+</script>
+
+</body>
+</html>
